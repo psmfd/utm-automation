@@ -1,0 +1,28 @@
+---
+# Dependabot keeps SHA-pinned GitHub Actions current and watches the Python
+# toolchain. Packer (HCL) and Ansible Galaxy have no Dependabot ecosystem
+# support; those are pinned manually (see the design plan risk register).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: "chore(ci)"
+    labels:
+      - "dependencies"
+      - "github-actions"
+
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: "chore(deps)"
+    labels:
+      - "dependencies"
+      - "python"
+    open-pull-requests-limit: 5

@@ -1,0 +1,30 @@
+# Local overrides (never committed)
+.env.local
+
+# gh-identity-guard pin — local-only per-developer config, never committed
+.gh-expected-identity
+
+# Packer / build artifacts
+output-*/
+.config/packer/http/build-key.pub
+*.iso
+*.pkrvars.local.hcl
+
+# Ansible local overrides & any vault files (must never be committed)
+ansible/inventory/group_vars/vms/local.yml
+**/vault*.yml
+**/vault*.yaml
+**/*.vault
+
+# UTM artifacts that may leak into the tree
+*.utm
+
+# Python / PDM (Ansible toolchain, added in the implementation phase)
+.venv/
+__pycache__/
+
+# macOS
+.DS_Store
+
+# Project-level Claude config must never be committed (no-mcp-servers policy)
+.claude/
