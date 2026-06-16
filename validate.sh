@@ -17,9 +17,9 @@ set -euo pipefail
 ok()    { printf 'OK    [%s] %s\n' "$1" "$2"; }
 skip()  { printf 'SKIP  [%s] %s\n' "$1" "$2"; }
 warn()  { printf 'WARN  [%s] %s\n' "$1" "$2" >&2; ((WARN_COUNT++)) || true; }
-# shellcheck disable=SC2329  # info() is part of the standard helper set; kept for callers added later
-info()  { printf 'INFO  %s\n' "$*"; }
 err()   { printf 'ERROR [%s] %s\n' "$1" "$2" >&2; ((ERROR_COUNT++)) || true; }
+# (an info() helper is omitted until a caller needs it — an unused function
+#  trips shellcheck SC2317/SC2329 across versions.)
 
 ERROR_COUNT=0
 WARN_COUNT=0

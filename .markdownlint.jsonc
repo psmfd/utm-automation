@@ -1,0 +1,8 @@
+{
+  // Prose wraps at ~78 cols in source but rendered length varies — don't gate on it.
+  "MD013": false,
+  // HTML comments are used in the PR template for author guidance.
+  "MD033": false,
+  // Some docs lead with a blockquote banner before the H1.
+  "MD041": false
+}
